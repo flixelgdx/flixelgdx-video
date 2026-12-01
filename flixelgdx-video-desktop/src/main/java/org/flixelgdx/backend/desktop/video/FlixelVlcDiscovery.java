@@ -197,7 +197,7 @@ final class FlixelVlcDiscovery {
         return null;
       }
       if (!codecPluginLoads(pluginDir)) {
-        // libvlc_new succeeds even when individual plugins cannot load their own
+        // libvlc_new() succeeds even when individual plugins cannot load their own
         // dependencies; it just skips them and later fails to decode anything, which
         // shows up as a silent black video. Checking the main codec plugin up front
         // rejects such an installation so the search can fall through to a working one.
@@ -458,9 +458,9 @@ final class FlixelVlcDiscovery {
    * Minimal interface-mapped binding used only to probe candidates before committing.
    *
    * <p>JNA binds each method to the exported C symbol of the same name, so the snake_case names
-   * must stay and the {@code MethodName} check is suppressed.
+   * must stay and the {@code naming} rule is suppressed.
    */
-  @SuppressWarnings("checkstyle:MethodName")
+  @SuppressWarnings("jlint:naming")
   private interface ProbeLibrary extends Library {
 
     Pointer libvlc_new(int argc, Pointer argv);
@@ -482,9 +482,9 @@ final class FlixelVlcDiscovery {
    * Binding for the Windows C runtime equivalent of setenv.
    *
    * <p>JNA binds the method to the exported C symbol {@code _putenv_s}, so the name must stay and
-   * the {@code MethodName} check is suppressed.
+   * the {@code naming} rule is suppressed.
    */
-  @SuppressWarnings("checkstyle:MethodName")
+  @SuppressWarnings("jlint:naming")
   private interface WindowsCRuntime extends Library {
 
     WindowsCRuntime INSTANCE = Native.load("msvcrt", WindowsCRuntime.class);

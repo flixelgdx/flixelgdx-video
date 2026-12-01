@@ -44,10 +44,10 @@ import com.sun.jna.ptr.PointerByReference;
  *
  * <p>The native method names deliberately keep libvlc's snake_case C names (such as
  * {@code libvlc_new}), because JNA direct mapping binds each method to the exported symbol of the
- * same name. Renaming them would break the binding, so the {@code MethodName} check is suppressed
+ * same name. Renaming them would break the binding, so the {@code naming} rule is suppressed
  * for this class.
  */
-@SuppressWarnings("checkstyle:MethodName")
+@SuppressWarnings("jlint:naming")
 final class LibVlc {
 
   /** libvlc_state_t: media player is actively playing. */

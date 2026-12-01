@@ -163,7 +163,7 @@ Before considering a coding task finished:
 
 1. Apply formatting: `./gradlew spotlessApply`
 2. Verify formatting: `./gradlew spotlessCheck`
-3. Checkstyle: `./gradlew checkstyleMain`
+3. jlint: `./gradlew jlintCheck`
 4. Verify Javadoc: `./gradlew javadocAll`
 5. Build all modules: `./gradlew assemble`
 

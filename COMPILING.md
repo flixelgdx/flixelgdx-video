@@ -134,7 +134,7 @@ Run the same checks CI runs on every push:
 
 ```bash
 ./gradlew spotlessCheck   # formatting
-./gradlew checkstyleMain  # code quality and Javadoc completeness (config in gradle/checkstyle)
+./gradlew jlintCheck      # code quality and Javadoc completeness (rules in jlint.yml)
 ./gradlew javadocAll      # Javadoc with doclint on the published API modules
 ```
 
@@ -287,13 +287,15 @@ installing VLC on your machine is enough to see desktop video play.
 
 - **Fix**: run `./gradlew spotlessApply` and commit the reformatted files.
 
-### Checkstyle failures
+### jlint failures
 
-- **Fix**: read the violation printed by `./gradlew checkstyleMain` (it names the file, line, and
-  check) and fix the code. The rules live in `gradle/checkstyle/checkstyle.xml` and match the
-  framework's. For a case that is structurally impossible to fix, such as a native binding method
-  that must keep its C name, add `@SuppressWarnings("checkstyle:CheckName")` to that declaration
-  and explain why in its Javadoc.
+- **Fix**: read the finding printed by `./gradlew jlintCheck` (it names the file, line, and rule)
+  and fix the code. `./gradlew jlintFix` applies the safe automatic fixes. The rules live in
+  `jlint.yml` and match the framework's. For a case that is structurally impossible to fix, such as
+  a native binding method that must keep its C name, add `@SuppressWarnings("jlint:rule-id")` to
+  that declaration and explain why in its Javadoc. Findings that already existed when the rules were
+  adopted are recorded in `jlint-baseline.yml`; after fixing one, run `./gradlew jlintBaseline` to
+  shrink that file.
 
 For anything not covered here, the framework's
 [COMPILING.md](https://github.com/flixelgdx/flixelgdx/blob/master/COMPILING.md#troubleshooting)

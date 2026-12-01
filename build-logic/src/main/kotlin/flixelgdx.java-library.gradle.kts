@@ -2,12 +2,11 @@ plugins {
   id("flixelgdx.java-base")
   `java-library`
   id("com.vanniktech.maven.publish")
-  checkstyle
+  id("io.github.stringdotjar.jlint")
 }
 
-checkstyle {
-  toolVersion = "10.21.0"
-  configDirectory.set(rootProject.layout.projectDirectory.dir("gradle/checkstyle"))
+jlint {
+  typed = true
 }
 
 java {

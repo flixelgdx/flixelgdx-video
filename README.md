@@ -17,8 +17,7 @@ It's the perfect tool to seamlessly play video files directly inside your game f
 
 > [!TIP]
 > This README is a quick-start. For the full guide (playback control, drawing, quality options,
-> formats, platform quirks, and recipes), read the **[handbook](handbook/README.md)** or the official
-> documentation at **[flixelgdx.org/docs/videos](https://flixelgdx.org/docs/videos)**.
+> formats, platform quirks, and recipes), read the **[handbook](handbook/README.md)**.
 
 ---
 

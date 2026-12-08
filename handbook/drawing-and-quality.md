@@ -139,7 +139,7 @@ video instead.
 
 Videos work with the FlixelGDX debugger app the same way sprites do. In debug mode, a video shows up in the scene tree,
 draws its box in the viewport, and can be clicked, dragged, and focused with "Go to." Selecting one opens a **Video**
-section in the inspector with its position, size, angle, scroll factors, and playback state.
+section in the properties panel with its position, size, angle, scroll factors, and playback state.
 
 Most of those rows can be edited live: you can seek by typing a time, toggle "Playing," change the rate, volume, or
 looping, and switch the quality by typing a preset name such as `half` (any letter case works). Edits go through the

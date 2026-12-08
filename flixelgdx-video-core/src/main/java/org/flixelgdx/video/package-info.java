@@ -69,7 +69,7 @@
  * {@link org.flixelgdx.debug.FlixelDebugNode FlixelDebugNode}, so the debugger app can select,
  * drag, and focus it in the viewport. In debug mode,
  * {@link org.flixelgdx.video.FlixelVideoDebugSections FlixelVideoDebugSections} adds a "Video"
- * section to the inspector with editable position, size, and playback rows.
+ * section to the properties panel with editable position, size, and playback rows.
  *
  * <h2>Frame texture architecture</h2>
  *

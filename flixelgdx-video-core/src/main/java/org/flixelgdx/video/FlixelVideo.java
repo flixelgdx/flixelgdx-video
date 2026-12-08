@@ -86,7 +86,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>The video works with the framework's debugger like a sprite does. It implements
  * {@link FlixelPositional}, so it can be dragged in the debugger's viewport and focused with
  * "Go to", and {@link FlixelDebugNode}, so the viewport draws its box and a click selects it. While
- * the game runs in debug mode, the inspector also shows a "Video" section with its position, size,
+ * the game runs in debug mode, the properties panel also shows a "Video" section with its position, size,
  * and playback state, most of which can be edited live (see {@link FlixelVideoDebugSections}).
  *
  * @see FlixelVideos

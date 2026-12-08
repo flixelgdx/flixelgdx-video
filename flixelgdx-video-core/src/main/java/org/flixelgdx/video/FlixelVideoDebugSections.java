@@ -24,21 +24,21 @@
 package org.flixelgdx.video;
 
 import org.flixelgdx.Flixel;
-import org.flixelgdx.debug.feeds.FlixelDebugInspector;
+import org.flixelgdx.debug.feeds.FlixelDebugProperties;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Teaches the debugger's inspector how to show a {@link FlixelVideo}.
+ * Teaches the debugger's properties panel how to show a {@link FlixelVideo}.
  *
- * <p>Think of the inspector as a doctor reading a chart: without a chart for a type, it can only say
+ * <p>Think of the properties panel as a doctor reading a chart: without a chart for a type, it can only say
  * that the object exists. This class writes the chart for videos, so selecting one shows where it
  * is, how big it is drawn, and how playback is going. The framework's own "Basic" section (id,
  * exists, active, visible) still shows above it, because sections stack from the base class up.
  *
  * <p>{@link FlixelVideo} calls {@link #register()} every time one is created, and it only does
  * anything while the game runs in debug mode, so nothing has to be wired by hand and a release build
- * pays nothing. It is safe to call again; the section is only added once per inspector.
+ * pays nothing. It is safe to call again; the section is only added once per properties feed.
  *
  * <p>Editable rows go through the video's normal methods, so a value changed from the debugger
  * behaves like one changed in game code. Turning "Playing" on or off calls
@@ -51,27 +51,27 @@ public final class FlixelVideoDebugSections {
   private FlixelVideoDebugSections() {}
 
   /**
-   * Adds the video section to the running game's inspector when debug mode is on.
+   * Adds the video section to the running game's properties feed when debug mode is on.
    *
    * <p>Does nothing when the debugger does not exist, when the game is not in debug mode, or when
    * the section is already there.
    */
   public static void register() {
     if (Flixel.isDebugMode()) {
-      register(Flixel.debug.inspector);
+      register(Flixel.debug.properties);
     }
   }
 
   /**
-   * Adds the video section to an inspector, unless it is already there.
+   * Adds the video section to a properties feed, unless it is already there.
    *
-   * @param inspector The inspector to teach.
+   * @param properties The properties feed to teach.
    */
-  public static void register(@NotNull FlixelDebugInspector inspector) {
-    if (inspector.isRegistered(FlixelVideo.class)) {
+  public static void register(@NotNull FlixelDebugProperties properties) {
+    if (properties.isRegistered(FlixelVideo.class)) {
       return;
     }
-    inspector.register(FlixelVideo.class, "Video", b -> b
+    properties.register(FlixelVideo.class, "Video", b -> b
         .floatProp("X", FlixelVideo::getX, FlixelVideo::setX)
         .floatProp("Y", FlixelVideo::getY, FlixelVideo::setY)
         .floatProp("Width", FlixelVideo::getWidth, FlixelVideo::setWidth)
